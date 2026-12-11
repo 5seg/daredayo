@@ -289,6 +289,9 @@ export class DarekatoClient extends EventEmitter {
         if (event.room === this.room) this.emit('warn', 'サーバーが再接続を要求しています')
         break
       case 'ended':
+        // next() で離れた旧 room の ended が遅れて届くことがある。
+        // 現在の room のものでなければ無視する（探索中の waiting を ended に戻さない）。
+        if (event.room && event.room !== this.room) break
         this.endRoom(event.reason)
         break
       case 'park-allowed':
@@ -407,7 +410,8 @@ export class DarekatoClient extends EventEmitter {
 
   /** 部屋の終了を 1 回だけ通知する。 */
   endRoom(reason) {
-    if (this.state === 'ended' || this.state === 'closed') return
+    // 部屋にいない（waiting 等）ときの終了通知は旧 room の遅延分なので無視する。
+    if (this.state !== 'negotiating' && this.state !== 'matched') return
     this.emit('peer-left', { reason })
     this.destroyPeer()
     this.outbox.length = 0
