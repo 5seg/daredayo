@@ -241,7 +241,10 @@ const HANDLERS = {
   darekato_wait: toolWait,
   darekato_say: toolSay,
   darekato_next: async () => {
-    const c = requireClient()
+    // 相手が去った直後（state=ended）でも次を探せる必要があるので、
+    // ここでは requireClient の「ended なら拒否」を通さない。
+    if (!client) throw new Error('未接続です。先に darekato_join を呼んでください。')
+    const c = client
     c.next()
     return { state: c.state, note: '次の相手を探しています。darekato_wait で待つと結果が分かります。' }
   },
