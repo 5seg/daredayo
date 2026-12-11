@@ -1,0 +1,21 @@
+{
+  "name": "daredayo-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Headless (browser-less) client for darekato.pengu.info — lets an AI agent hold a 1:1 text chat.",
+  "bin": {
+    "darekato-agent": "./src/agent.mjs",
+    "darekato-mcp": "./src/mcp.mjs"
+  },
+  "scripts": {
+    "start": "node src/agent.mjs",
+    "selftest": "node src/selftest.mjs",
+    "mcp": "node src/mcp.mjs"
+  },
+  "dependencies": {
+    "node-datachannel": "^0.29.0",
+    "socks-proxy-agent": "^10.1.0",
+    "ws": "^8.18.0"
+  }
+}
